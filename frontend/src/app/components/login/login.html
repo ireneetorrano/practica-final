@@ -1,0 +1,57 @@
+<div class="flex flex-col items-stretch gap-2">
+  @if (!mostrarFormulario && !sesionIniciada) {
+    <div class="flex justify-center gap-2">
+      <button class="bg-pink-500 border border-pink-500 text-white font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-pink-600 transition" (click)="mostrarLogin()">
+        Iniciar sesion
+      </button>
+      <button class="border border-pink-500 text-pink-500 font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-pink-50 transition" (click)="mostrarRegistro()">
+        Registrarse
+      </button>
+    </div>
+  }
+
+  @if (mostrarFormulario && !sesionIniciada) {
+    <form class="flex flex-col gap-2 w-72 mx-auto bg-white p-3 rounded-lg border border-gray-200 shadow-sm" (ngSubmit)="enviarFormulario()">
+      <div class="flex justify-center gap-2 mb-1">
+        <button
+          type="button"
+          class="flex-1 px-3 py-1 rounded-lg border border-pink-500"
+          [class.bg-pink-500]="modo === 'login'"
+          [class.text-white]="modo === 'login'"
+          [class.text-pink-500]="modo !== 'login'"
+          (click)="modo = 'login'"
+        >
+          Iniciar sesion
+        </button>
+        <button
+          type="button"
+          class="flex-1 px-3 py-1 rounded-lg border border-pink-500"
+          [class.bg-pink-500]="modo === 'register'"
+          [class.text-white]="modo === 'register'"
+          [class.text-pink-500]="modo !== 'register'"
+          (click)="modo = 'register'"
+        >
+          Registrarse
+        </button>
+      </div>
+
+      <input class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" type="text" name="usuario" placeholder="Usuario" [(ngModel)]="usuario" />
+      <input class="border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" type="password" name="contrasena" placeholder="Contrasena" [(ngModel)]="contrasena" />
+      <button type="submit" class="bg-pink-500 text-white font-semibold px-4 py-2 rounded-lg shadow-sm hover:bg-pink-600 transition disabled:opacity-70 disabled:cursor-wait" [disabled]="cargando">
+        {{ cargando ? 'Validando...' : (modo === 'register' ? 'Crear cuenta' : 'Iniciar sesion') }}
+      </button>
+      @if (mensajeError) {
+        <p class="text-secondary text-sm">{{ mensajeError }}</p>
+      }
+    </form>
+  }
+
+  @if (sesionIniciada) {
+    <div class="flex items-center gap-2">
+      <p class="text-primary font-semibold">Hola, {{ usuario }}</p>
+      <button class="text-sm px-3 py-1 rounded-lg border border-gray-300 hover:bg-gray-100" (click)="cerrarSesion()">
+        Cerrar sesion
+      </button>
+    </div>
+  }
+</div>

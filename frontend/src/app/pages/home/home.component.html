@@ -1,0 +1,25 @@
+<!-- CONTRASENA SUPABASE: Wish_2_GO123 -->
+
+<div class="px-4 py-3 md:px-2 md:py-2">
+  <header class="mb-6 text-center">
+    <h1 class="text-3xl font-bold text-[#00BFA5] mb-1">Explora el Mundo</h1>
+    <p class="text-gray-600">Selecciona un continente para descubrir sus maravillosos paises.</p>
+  </header>
+
+  <div class="grid gap-6 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+    @for (continent of continentes; track continent.id) {
+      <app-continent-card [continent]="continent"></app-continent-card>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <div class="text-center mt-12 text-red-600">
+      {{ errorMessage }}
+    </div>
+  } @else if (continentes.length === 0) {
+    <div class="text-center mt-12 text-gray-600">
+      Cargando continentes...
+    </div>
+  }
+</div>
+

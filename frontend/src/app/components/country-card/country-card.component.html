@@ -1,0 +1,34 @@
+﻿<div class="bg-card rounded-xl overflow-hidden shadow-md transition transform hover:-translate-y-1">
+  <div class="h-40 relative overflow-hidden">
+    <img [src]="country.image_url" [alt]="country.name" class="w-full h-full object-cover">
+    <div class="absolute top-2 right-2 flex flex-col gap-1 bg-white/80 p-1.5 rounded-full backdrop-blur">
+      <button
+        class="text-gray-500 transition hover:scale-110"
+        [class.text-secondary]="isInWishlist"
+        [class.hover:text-secondary]="!isInWishlist"
+        (click)="toggleWishlist()"
+        [title]="isInWishlist ? 'Quitar de deseados' : 'Anadir a deseados'"
+      >
+        @if (isInWishlist) {
+          <span class="material-icons text-pink-500">favorite</span>
+        } @else {
+          <span class="material-icons-outlined">favorite_border</span>
+        }
+      </button>
+      <button
+        class="text-gray-500 transition hover:scale-110"
+        [class.text-primary]="isVisited"
+        [class.hover:text-primary]="!isVisited"
+        (click)="toggleVisited()"
+        [title]="isVisited ? 'Quitar visitado' : 'Marcar como visitado'"
+      >
+        <span class="material-icons-outlined" [class.icon-filled]="isVisited">push_pin</span>
+      </button>
+    </div>
+  </div>
+  <div class="p-4">
+    <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ country.name }}</h3>
+    <p class="text-sm text-gray-600">Capital: {{ country.capital }}</p>
+    <p class="text-sm text-gray-600">Poblacion: {{ country.population | number }}</p>
+  </div>
+</div>

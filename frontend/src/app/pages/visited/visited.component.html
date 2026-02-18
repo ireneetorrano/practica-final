@@ -1,0 +1,24 @@
+﻿<div class="p-6">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-primary flex items-center gap-2">
+      Paises Visitados <span class="material-icons-outlined">push_pin</span>
+    </h1>
+    <p class="text-gray-600">Recuerdos de tus aventuras.</p>
+  </header>
+
+  <div class="grid gap-8 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+    @for (country of visited; track country.id) {
+      <app-country-card
+        [country]="country"
+        [listType]="'visited'"
+        (onRemove)="removeCountry($event)">
+      </app-country-card>
+    }
+  </div>
+
+  @if (visited.length === 0) {
+    <div class="text-center mt-12 text-gray-500">
+      <p>Aun no has marcado paises como visitados.</p>
+    </div>
+  }
+</div>

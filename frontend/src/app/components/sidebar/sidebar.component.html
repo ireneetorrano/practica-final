@@ -1,0 +1,164 @@
+<div class="hidden md:fixed md:left-0 md:top-0 md:flex md:h-screen md:w-[250px] bg-white border-r border-gray-200 shadow-sm z-50 flex-col">
+  <div class="p-5 flex justify-center items-center mb-5">
+    <img src="/Logo Wish2GO.png" alt="Wish2Go Logo" class="max-w-[150%] h-auto">
+  </div>
+
+  <nav class="flex flex-col gap-2 px-4">
+    <a routerLink="/" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" [routerLinkActiveOptions]="{exact: true}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary">
+      <span class="material-icons-outlined">public</span>
+      <span>Explora el Mundo</span>
+    </a>
+
+    <a routerLink="/wishlist" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary">
+      <span class="material-icons-outlined">favorite</span>
+      <span>Paises Deseados</span>
+    </a>
+
+    <a routerLink="/visited" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary">
+      <span class="material-icons-outlined">push_pin</span>
+      <span>Paises Visitados</span>
+    </a>
+  </nav>
+
+  <div class="p-5 mt-auto">
+    <button class="w-full px-3 py-2 flex items-center justify-center gap-2 border border-pink-500 text-pink-500 rounded-xl font-semibold text-sm transition hover:shadow-md" (click)="toggleSearch()">
+      <span class="material-icons-outlined">add_circle</span>
+      <span>Anadir Pais</span>
+    </button>
+    @if (authService.currentUser) {
+      <button
+        class="mt-3 w-full px-3 py-2 flex items-center justify-center gap-2 bg-pink-500 border border-pink-500 text-white rounded-xl font-semibold text-sm transition hover:bg-pink-600"
+        title="Cerrar sesion"
+        aria-label="Cerrar sesion"
+        (click)="logout()"
+      >
+        <span>Cerrar sesión</span>
+        <span class="material-icons-outlined">logout</span>
+      </button>
+    } @else {
+      <button class="mt-3 w-full px-3 py-2 flex items-center justify-center gap-2 bg-pink-500 border border-pink-500 text-white rounded-xl font-semibold text-sm transition hover:bg-pink-600" (click)="toggleAuth()">
+        <span class="material-icons-outlined">person</span>
+        <span>Iniciar sesión</span>
+      </button>
+    }
+  </div>
+</div>
+
+<header class="md:hidden fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-200 shadow-sm z-50">
+  <div class="h-full w-full px-4 flex items-center justify-between">
+    <button class="text-gray-700" (click)="toggleMobileMenu()" aria-label="Abrir menu">
+      <span class="material-icons-outlined text-3xl">menu</span>
+    </button>
+
+    <img src="/Logo Wish2GO.png" alt="Wish2Go Logo" class="h-10 w-auto">
+
+    <button class="text-gray-700" (click)="toggleAuth()" aria-label="Iniciar sesion o registrarse">
+      <span class="material-icons-outlined text-3xl">person</span>
+    </button>
+  </div>
+</header>
+
+@if (mobileMenuOpen) {
+  <div class="md:hidden fixed inset-0 z-[70] bg-black/40" (click)="closeMobileMenu()"></div>
+  <aside class="md:hidden fixed top-16 left-0 right-0 z-[80] bg-white border-b border-gray-200 shadow-md p-4">
+    <nav class="flex flex-col gap-2">
+      <a routerLink="/" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" [routerLinkActiveOptions]="{exact: true}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary" (click)="closeMobileMenu()">
+        <span class="material-icons-outlined">public</span>
+        <span>Explora el Mundo</span>
+      </a>
+
+      <a routerLink="/wishlist" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary" (click)="closeMobileMenu()">
+        <span class="material-icons-outlined">favorite</span>
+        <span>Paises Deseados</span>
+      </a>
+
+      <a routerLink="/visited" routerLinkActive="bg-[#00BFA5] text-white hover:bg-[#009e8a] hover:text-white" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 font-medium transition hover:bg-teal-50 hover:text-primary" (click)="closeMobileMenu()">
+        <span class="material-icons-outlined">push_pin</span>
+        <span>Paises Visitados</span>
+      </a>
+    </nav>
+
+    <button class="mt-4 w-full px-3 py-2 flex items-center justify-center gap-2 bg-pink-500 text-white rounded-xl font-semibold text-sm transition hover:bg-pink-600" (click)="toggleSearch(); closeMobileMenu()">
+      <span class="material-icons-outlined">add_circle</span>
+      <span>Anadir Pais</span>
+    </button>
+  </aside>
+}
+
+@if (showAuth) {
+  <div class="fixed inset-0 z-[1900] bg-black/50" (click)="closeAuth()"></div>
+  <div class="fixed inset-0 z-[2000] p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-white rounded-xl border border-gray-200 shadow-xl p-4">
+      <div class="flex justify-end mb-2">
+        <button class="text-2xl leading-none" (click)="closeAuth()">x</button>
+      </div>
+      <app-login></app-login>
+    </div>
+  </div>
+}
+
+@if (showSearch) {
+  <div class="fixed inset-0 bg-black/50 flex justify-center items-center z-[2000] backdrop-blur-sm">
+    <div class="bg-white w-[92%] max-w-[400px] p-5 rounded-xl shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3>Buscar Pais</h3>
+        <button class="text-2xl leading-none" (click)="toggleSearch()">x</button>
+      </div>
+      <input
+        type="text"
+        placeholder="Escribe el nombre del pais..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        class="w-full px-3 py-2 border border-gray-300 rounded-xl mb-4 outline-none focus:border-primary"
+      >
+      <div class="max-h-[300px] overflow-y-auto">
+        @for (item of searchResults; track item.id) {
+          <div class="flex items-center gap-3 p-2 border-b border-gray-100 hover:bg-gray-50">
+            <img [src]="item.image_url" alt="" class="w-[30px] h-[20px] object-cover rounded">
+            <span>{{ item.name }}</span>
+            <div class="ml-auto flex items-center gap-2">
+              <button
+                class="text-gray-500 transition hover:scale-110 hover:text-secondary"
+                (click)="addToWishlist(item)"
+                [title]="isItemInWishlist(item) ? 'Ya esta en deseados' : 'Anadir a deseados'"
+              >
+                @if (isItemInWishlist(item)) {
+                  <span class="material-icons text-pink-500">favorite</span>
+                } @else {
+                  <span class="material-icons-outlined">favorite_border</span>
+                }
+              </button>
+              <button
+                class="text-gray-500 transition hover:scale-110 hover:text-primary"
+                (click)="addToVisited(item)"
+                [title]="isItemVisited(item) ? 'Ya esta en visitados' : 'Marcar como visitado'"
+              >
+                <span class="material-icons-outlined" [class.icon-filled]="isItemVisited(item)" [class.text-primary]="isItemVisited(item)">push_pin</span>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+@if (toastMessage) {
+  <div class="fixed top-4 right-4 z-[2500]">
+    <div
+      class="px-4 py-3 rounded-lg shadow-lg border text-sm font-medium flex items-center gap-3"
+      [class.bg-green-50]="toastType === 'success'"
+      [class.border-green-300]="toastType === 'success'"
+      [class.text-green-700]="toastType === 'success'"
+      [class.bg-red-50]="toastType === 'error'"
+      [class.border-red-300]="toastType === 'error'"
+      [class.text-red-700]="toastType === 'error'"
+    >
+      <span>{{ toastMessage }}</span>
+      <button class="text-base leading-none opacity-70 hover:opacity-100" (click)="closeToast()">x</button>
+    </div>
+  </div>
+}
+
+
+

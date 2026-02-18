@@ -1,0 +1,25 @@
+﻿<div class="p-6">
+  <header class="mb-8">
+    <a routerLink="/" class="inline-flex items-center gap-2 text-primary font-semibold hover:underline mb-4">
+      <span class="material-icons-outlined">arrow_back</span>
+      <span>Volver a continentes</span>
+    </a>
+
+    <h1 class="text-3xl font-bold text-primary mb-2">
+      Explora los Paises de {{continentName}}
+    </h1>
+    <p class="text-gray-600">Descubre los destinos que este continente tiene.</p>
+  </header>
+
+  <div class="grid gap-8 grid-cols-[repeat(auto-fill,minmax(280px,1fr))]">
+    @for (country of countries; track country.id) {
+      <app-country-card [country]="country"></app-country-card>
+    }
+  </div>
+
+  @if (countries.length === 0) {
+    <div class="text-center mt-10 text-gray-600">
+      Cargando paises...
+    </div>
+  }
+</div>

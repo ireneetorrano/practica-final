@@ -1,0 +1,35 @@
+﻿# Configuracion Apache para el API
+
+RewriteEngine On
+
+# CORS se gestiona en PHP (config/utils.php y server/user_actions.php)
+# para evitar cabeceras duplicadas.
+
+# NO interceptar OPTIONS aqui: cada endpoint PHP responde preflight
+# con setCorsHeaders().
+
+# Configuracion de sesiones
+php_value session.cookie_httponly 1
+php_value session.cookie_samesite Lax
+php_value session.use_strict_mode 1
+
+# Configuracion de errores
+php_flag display_errors Off
+php_flag log_errors On
+
+# Configuracion de limites
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value max_execution_time 30
+
+# Proteger archivos sensibles
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Directorio index
+DirectoryIndex index.php index.html
+
+# Configuracion de charset
+AddDefaultCharset UTF-8
